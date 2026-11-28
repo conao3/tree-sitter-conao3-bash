@@ -1,4 +1,12 @@
-# tree-sitter-conao3-bash
+<p align="center"><img src="docs/assets/banner.png" alt="tree-sitter-conao3-bash: A tree-sitter grammar that parses Conao3Bash code for editors and tools" width="880"></p>
+
+<p align="center"><strong>A tree-sitter grammar that parses Conao3Bash code for editors and tools</strong></p>
+
+<p align="center"><a href="https://github.com/conao3/tree-sitter-conao3-bash/stargazers"><img src="https://img.shields.io/github/stars/conao3/tree-sitter-conao3-bash?style=flat" alt="GitHub stars"></a></p>
+
+<p align="center"><a href="#installation">Installation</a> | <a href="#usage">Usage</a> | <a href="#license">License</a></p>
+
+<h1>tree-sitter-conao3-bash</h1>
 
 A [tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for Conao3Bash.
 
