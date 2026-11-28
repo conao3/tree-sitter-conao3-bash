@@ -1,6 +1,6 @@
-<p align="center"><img src="docs/assets/banner.png" alt="tree-sitter-conao3-bash: A tree-sitter grammar that parses Conao3Bash code for editors and tools" width="880"></p>
+<p align="center"><img src="docs/assets/banner.png" alt="tree-sitter-conao3-bash: An early tree-sitter grammar that still parses only Lisp-like forms, with Bash planned" width="880"></p>
 
-<p align="center"><strong>A tree-sitter grammar that parses Conao3Bash code for editors and tools</strong></p>
+<p align="center"><strong>An early tree-sitter grammar that still parses only Lisp-like forms, with Bash planned</strong></p>
 
 <p align="center"><a href="https://github.com/conao3/tree-sitter-conao3-bash/stargazers"><img src="https://img.shields.io/github/stars/conao3/tree-sitter-conao3-bash?style=flat" alt="GitHub stars"></a></p>
 
