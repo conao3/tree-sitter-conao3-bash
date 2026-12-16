@@ -5,8 +5,11 @@
       "camelcase": "Conao3Bash",
       "scope": "source.conao3_bash",
       "path": ".",
-      "file-types": null,
-      "injection-regex": "^conao3_bash$"
+      "file-types": [
+        "conao3_bash"
+      ],
+      "injection-regex": "^conao3_bash$",
+      "highlights": "queries/highlights.scm"
     }
   ],
   "metadata": {
@@ -20,7 +23,7 @@
       }
     ],
     "links": {
-      "repository": "https://github.com/tree-sitter-conao3-bash"
+      "repository": "https://github.com/conao3/tree-sitter-conao3-bash"
     }
   },
   "bindings": {

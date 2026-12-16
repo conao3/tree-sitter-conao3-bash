@@ -1,0 +1,11 @@
+; a line comment
+; <- comment
+(+ "x" 2 [true nil :key \a])
+; <- punctuation.bracket
+;^ variable
+;  ^ string
+;      ^ number
+;         ^ constant.builtin
+;              ^ constant.builtin
+;                   ^ constant
+;                        ^ string.special

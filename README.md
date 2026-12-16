@@ -8,18 +8,25 @@
 
 <h1>tree-sitter-conao3-bash</h1>
 
-A [tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for Conao3Bash.
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for Conao3Bash, an experimental Lisp-like language. It does not parse Bash scripts.
 
 ## Overview
 
-This package provides a tree-sitter parser for the Conao3Bash language, enabling fast and accurate syntax highlighting, code folding, and structural analysis in supported editors and tools.
+The parser recognizes lists, vectors, maps, sets, strings, signed integers and decimals, characters, booleans, nil, symbols, and keywords. For example:
+
+```clojure
+; A comment ends at the next line break.
+(print-value! {:max-value (+ 1 2) :label "say \"hello\""})
+```
+
+A comment is a named `comment` node but does not count as a form (including between map keys and values). Strings remain a single `string` node: a backslash escapes the next character on the same line, but the parser does not decode escape sequences. Operators such as `+` and `>=` use the existing `symbol` node type.
 
 ## Installation
 
 ### Node.js
 
 ```bash
-npm install tree-sitter-conao3-bash
+npm install tree-sitter@^0.25.1 tree-sitter-conao3-bash
 ```
 
 ### Rust
@@ -76,30 +83,33 @@ fn main() {
 }
 ```
 
+## Syntax highlighting
+
+Tree-sitter editors can use `queries/highlights.scm` for scope
+`source.conao3_bash`. The CLI recognizes files ending in `.conao3_bash`:
+
+```bash
+tree-sitter highlight --grammar-path . path/to/example.conao3_bash
+```
+
+Rust consumers can access the query as `tree_sitter_conao3_bash::HIGHLIGHTS_QUERY`.
+
 ## Development
 
-### Prerequisites
-
-- Node.js (v14 or later)
-- tree-sitter CLI
-
-### Setup
+Use an active Node.js LTS release, a C/C++ toolchain, and Python for node-gyp.
+From the repository root:
 
 ```bash
-npm install
+npm ci
+npm run generate
+npm test
 ```
 
-### Generate Parser
-
-```bash
-npx tree-sitter generate
-```
-
-### Run Tests
-
-```bash
-npx tree-sitter test
-```
+The checked-in parser uses ABI 15. Commit updates to the generated files in
+`src/` when changing the grammar. `npm test` runs the parser corpus,
+highlighting assertions, and Node binding tests. With a local Tree-sitter CLI
+and C compiler, `make test` runs the corpus and highlighting assertions without
+installing Node dependencies.
 
 ## Language Bindings
 

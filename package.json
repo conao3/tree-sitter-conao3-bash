@@ -1,14 +1,38 @@
 {
   "name": "tree-sitter-conao3-bash",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "bindings/node",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "generate": "tree-sitter generate --abi 15",
+    "test": "tree-sitter test && node --test bindings/node/binding_test.js"
   },
   "author": "",
   "license": "Apache-2.0",
-  "description": "",
+  "description": "Tree-sitter grammar for the Lisp-like Conao3Bash language",
   "devDependencies": {
-    "tree-sitter-cli": "^0.27.3"
+    "tree-sitter-cli": "^0.27.3",
+    "tree-sitter": "^0.25.1"
+  },
+  "types": "bindings/node/index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/conao3/tree-sitter-conao3-bash.git"
+  },
+  "files": [
+    "binding.gyp",
+    "bindings/node/binding.cc",
+    "bindings/node/index.d.ts",
+    "bindings/node/index.js",
+    "grammar.js",
+    "prebuilds/**",
+    "queries",
+    "src/*.json",
+    "src/*.c",
+    "src/tree_sitter",
+    "tree-sitter.json"
+  ],
+  "dependencies": {
+    "node-addon-api": "^8.9.2",
+    "node-gyp-build": "^4.8.4"
   }
 }

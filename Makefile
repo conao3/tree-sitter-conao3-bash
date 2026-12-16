@@ -3,7 +3,8 @@ $(error Windows is not supported)
 endif
 
 LANGUAGE_NAME := tree-sitter-conao3_bash
-HOMEPAGE_URL := https://github.com/tree-sitter-conao3-bash
+DESCRIPTION := Conao3Bash grammar for tree-sitter
+HOMEPAGE_URL := https://github.com/conao3/tree-sitter-conao3-bash
 VERSION := 0.1.0
 
 # repository

@@ -149,7 +149,7 @@
     },
     "string": {
       "type": "PATTERN",
-      "value": "\"[^\"]*\""
+      "value": "\"([^\"\\\\]|\\\\[^\\r\\n])*\""
     },
     "number": {
       "type": "TOKEN",
@@ -178,7 +178,7 @@
     },
     "symbol": {
       "type": "PATTERN",
-      "value": "\\w+"
+      "value": "(\\w+(-[A-Za-z_]\\w*)*[!?]?|[+\\-*\\/<>=!?]+)"
     },
     "character": {
       "type": "PATTERN",
@@ -203,13 +203,33 @@
     },
     "keyword": {
       "type": "PATTERN",
-      "value": ":\\w+"
+      "value": ":\\w+(-[A-Za-z_]\\w*)*[!?]?"
+    },
+    "comment": {
+      "type": "TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": ";"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[^\\r\\n]*"
+          }
+        ]
+      }
     }
   },
   "extras": [
     {
       "type": "PATTERN",
       "value": "\\s"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "comment"
     }
   ],
   "conflicts": [],

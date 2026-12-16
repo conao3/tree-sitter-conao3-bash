@@ -1,0 +1,36 @@
+========================
+Comments among forms
+========================
+
+; leading
+(list ; list comment
+      [1 ; vector comment
+       2]
+      {:key ; between key and value
+       "a;b"}
+      #{true ; set comment
+        nil})
+; trailing
+
+---
+
+(source_file
+  (comment)
+  (list
+    (symbol)
+    (comment)
+    (vector (number) (comment) (number))
+    (map (keyword) (comment) (string))
+    (set (boolean) (comment) (nil)))
+  (comment))
+
+============================
+Comments alone at end of input
+============================
+
+;
+;; note: (not forms)
+
+---
+
+(source_file (comment) (comment))

@@ -1,0 +1,56 @@
+=======================
+Operators and symbols
+=======================
+
+(+ 1 2)
+(>= max-value -2)
+(read-value! 42foo a-2 +.25)
+(ready? :max-value :ready? nil white_nil true true-ish false?)
+((/ * - -1 +1) [-0.5 -.3 3.14])
+
+---
+
+(source_file
+  (list (symbol) (number) (number))
+  (list (symbol) (symbol) (number))
+  (list (symbol) (symbol) (symbol) (number) (number))
+  (list (symbol) (keyword) (keyword) (nil) (symbol) (boolean) (symbol) (symbol))
+  (list
+    (list (symbol) (symbol) (symbol) (number) (number))
+    (vector (number) (number) (number))))
+
+================
+Escaped strings
+================
+
+"" "a\"b" "x\\y" "line\nnext" "slash\\"
+"ordinary
+multiline ; not a comment"
+\; \"
+
+---
+
+(source_file
+  (string) (string) (string) (string) (string)
+  (string)
+  (character) (character))
+
+====================
+Unterminated string
+====================
+
+"oops\"
+
+---
+
+(source_file (ERROR (UNEXPECTED '\0')))
+
+====================
+Unterminated vector
+====================
+
+[1 2
+
+---
+
+(source_file (vector (number) (number) (MISSING "]")))

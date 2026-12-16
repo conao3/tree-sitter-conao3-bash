@@ -10,6 +10,7 @@
 module.exports = grammar({
   name: "conao3_bash",
 
+  extras: $ => [/\s/, $.comment],
   rules: {
     source_file: $ => repeat($._form),
 
@@ -33,12 +34,13 @@ module.exports = grammar({
     map: $ => seq("{", repeat(seq($._form, $._form)), "}"),
     set: $ => seq("#{", repeat($._form), "}"),
 
-    string: $ => /"[^"]*"/,
+    string: $ => /"([^"\\]|\\[^\r\n])*"/,
     number: $ => token(seq(/[+-]?/, choice(/\d+/, /\d*\.\d+/))),
-    symbol: $ => /\w+/,
+    symbol: $ => /(\w+(-[A-Za-z_]\w*)*[!?]?|[+\-*\/<>=!?]+)/,
     character: $ => /\\./,
     nil: $ => "nil",
     boolean: $ => choice("true", "false"),
-    keyword: $ => /:\w+/,
+    keyword: $ => /:\w+(-[A-Za-z_]\w*)*[!?]?/,
+    comment: $ => token(seq(";", /[^\r\n]*/)),
   },
 });

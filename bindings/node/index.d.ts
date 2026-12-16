@@ -9,14 +9,13 @@ type ChildNode = {
   types: BaseNode[];
 };
 
-type NodeInfo =
-  | (BaseNode & {
-      subtypes: BaseNode[];
-    })
-  | (BaseNode & {
-      fields: { [name: string]: ChildNode };
-      children: ChildNode[];
-    });
+type NodeInfo = BaseNode & {
+  subtypes?: BaseNode[];
+  fields?: Record<string, ChildNode>;
+  children?: ChildNode;
+  extra?: boolean;
+  root?: boolean;
+};
 
 type Language = {
   name: string;
