@@ -23,10 +23,13 @@ A comment is a named `comment` node but does not count as a form (including betw
 
 ## Installation
 
+These commands install the current `master` branch from GitHub and compile the
+parser, so a C compiler is required.
+
 ### Node.js
 
 ```bash
-npm install tree-sitter@^0.25.1 tree-sitter-conao3-bash
+npm install tree-sitter@^0.25.1 github:conao3/tree-sitter-conao3-bash
 ```
 
 ### Rust
@@ -35,19 +38,20 @@ Add to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-tree-sitter-conao3-bash = "0.1"
+tree-sitter = "0.27.3"
+tree-sitter-conao3-bash = { git = "https://github.com/conao3/tree-sitter-conao3-bash" }
 ```
 
 ### Python
 
 ```bash
-pip install tree-sitter-conao3-bash
+pip install "tree-sitter~=0.27" git+https://github.com/conao3/tree-sitter-conao3-bash
 ```
 
 ### Go
 
 ```bash
-go get github.com/conao3/tree-sitter-conao3-bash
+go get github.com/conao3/tree-sitter-conao3-bash/bindings/go@master
 ```
 
 ## Usage
@@ -92,7 +96,8 @@ Tree-sitter editors can use `queries/highlights.scm` for scope
 tree-sitter highlight --grammar-path . path/to/example.conao3_bash
 ```
 
-Rust consumers can access the query as `tree_sitter_conao3_bash::HIGHLIGHTS_QUERY`.
+Rust and Python consumers can access the query as `HIGHLIGHTS_QUERY` in the
+`tree_sitter_conao3_bash` crate or module.
 
 ## Development
 
@@ -110,6 +115,16 @@ The checked-in parser uses ABI 15. Commit updates to the generated files in
 highlighting assertions, and Node binding tests. With a local Tree-sitter CLI
 and C compiler, `make test` runs the corpus and highlighting assertions without
 installing Node dependencies.
+
+Test the other bindings with their own toolchains:
+
+```bash
+cargo test
+go test ./bindings/go/...
+python3 -m venv build/venv
+build/venv/bin/pip install ".[core]"
+build/venv/bin/python -m unittest discover -s bindings/python/tests
+```
 
 ## Language Bindings
 

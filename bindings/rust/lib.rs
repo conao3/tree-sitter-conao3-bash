@@ -44,5 +44,17 @@ mod tests {
         parser
             .set_language(&super::LANGUAGE.into())
             .expect("Error loading Conao3Bash parser");
+        let tree = parser.parse("(+ 1 2)", None).unwrap();
+        assert_eq!(
+            tree.root_node().to_sexp(),
+            "(source_file (list (symbol) (number) (number)))"
+        );
+    }
+
+    #[test]
+    fn test_highlights_query_compiles() {
+        let query = tree_sitter::Query::new(&super::LANGUAGE.into(), super::HIGHLIGHTS_QUERY)
+            .expect("Error compiling the highlights query");
+        assert!(query.pattern_count() > 0);
     }
 }

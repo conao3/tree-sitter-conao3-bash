@@ -1,0 +1,4 @@
+graft src
+graft queries
+graft bindings/python/tests
+global-exclude *.py[cod] __pycache__ *.o *.so

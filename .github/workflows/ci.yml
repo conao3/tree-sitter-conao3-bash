@@ -28,15 +28,33 @@ jobs:
       - uses: actions/setup-node@v7.2.0
         with:
           node-version: "24"
-      - name: Install Tree-sitter CLI
-        run: npm install --global tree-sitter-cli@0.27.3
+      - name: Install Node dependencies
+        run: npm ci
+      - name: Check generated parser
+        run: |
+          npm run generate
+          git diff --exit-code -- src
       - name: Check formatting
         run: cargo fmt --all --check
       - name: Lint Rust
         run: cargo clippy --all-targets -- -D warnings
       - name: Test Rust bindings
         run: cargo test
-      - name: Test parser corpus
-        run: make test
+      - name: Test parser corpus and Node binding
+        run: npm test
+      - name: Test Go binding
+        run: |
+          test -z "$(gofmt -l bindings/go)"
+          go vet ./bindings/go/...
+          go test ./bindings/go/...
+      - name: Test Python source distribution and binding
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install build "tree-sitter~=0.27"
+          "$RUNNER_TEMP/venv/bin/python" -m build --outdir "$RUNNER_TEMP/dist"
+          "$RUNNER_TEMP/venv/bin/pip" install "$RUNNER_TEMP"/dist/*.whl
+          "$RUNNER_TEMP/venv/bin/python" -m unittest discover -s bindings/python/tests
       - name: Build C library
-        run: make
+        run: make TS=node_modules/.bin/tree-sitter
+      - name: Test Makefile target
+        run: make test TS=node_modules/.bin/tree-sitter

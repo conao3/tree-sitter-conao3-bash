@@ -7,7 +7,7 @@ license = "Apache-2.0"
 readme = "README.md"
 keywords = ["incremental", "parsing", "tree-sitter", "conao3-bash"]
 categories = ["parsing", "text-editors"]
-repository = "https://github.com/tree-sitter-conao3-bash"
+repository = "https://github.com/conao3/tree-sitter-conao3-bash"
 edition = "2021"
 autoexamples = false
 

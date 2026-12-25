@@ -54,3 +54,12 @@ Unterminated vector
 ---
 
 (source_file (vector (number) (number) (MISSING "]")))
+
+====================
+Map with a missing value
+:error
+====================
+
+{:a}
+
+---

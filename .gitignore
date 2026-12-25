@@ -5,3 +5,5 @@ node_modules
 /src/*.o
 /libtree-sitter-conao3_bash.*
 /tree-sitter-conao3_bash.pc
+*.egg-info/
+__pycache__/

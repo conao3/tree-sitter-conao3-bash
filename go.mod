@@ -1,4 +1,4 @@
-module github.com/tree-sitter-conao3-bash
+module github.com/conao3/tree-sitter-conao3-bash
 
 go 1.26.8
 

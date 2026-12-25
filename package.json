@@ -1,6 +1,6 @@
 {
   "name": "tree-sitter-conao3-bash",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "main": "bindings/node",
   "scripts": {
     "generate": "tree-sitter generate --abi 15",
