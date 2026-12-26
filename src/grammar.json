@@ -182,7 +182,7 @@
     },
     "character": {
       "type": "PATTERN",
-      "value": "\\\\."
+      "value": "\\\\[^\\r\\n]"
     },
     "nil": {
       "type": "STRING",

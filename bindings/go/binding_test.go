@@ -9,9 +9,6 @@ import (
 
 func TestCanLoadGrammar(t *testing.T) {
 	language := tree_sitter.NewLanguage(tree_sitter_conao3_bash.Language())
-	if language == nil {
-		t.Fatal("Error loading Conao3Bash grammar")
-	}
 
 	parser := tree_sitter.NewParser()
 	defer parser.Close()

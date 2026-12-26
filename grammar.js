@@ -37,7 +37,7 @@ module.exports = grammar({
     string: $ => /"([^"\\]|\\[^\r\n])*"/,
     number: $ => token(seq(/[+-]?/, choice(/\d+/, /\d*\.\d+/))),
     symbol: $ => /(\w+(-[A-Za-z_]\w*)*[!?]?|[+\-*\/<>=!?]+)/,
-    character: $ => /\\./,
+    character: $ => /\\[^\r\n]/,
     nil: $ => "nil",
     boolean: $ => choice("true", "false"),
     keyword: $ => /:\w+(-[A-Za-z_]\w*)*[!?]?/,

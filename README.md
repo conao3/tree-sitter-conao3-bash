@@ -120,11 +120,14 @@ Test the other bindings with their own toolchains:
 
 ```bash
 cargo test
-go test ./bindings/go/...
+go test -a ./bindings/go/...
 python3 -m venv build/venv
 build/venv/bin/pip install ".[core]"
 build/venv/bin/python -m unittest discover -s bindings/python/tests
 ```
+
+Keep `-a` for the Go tests: the Go build cache does not detect changes to
+`src/parser.c`, so a cached run can pass with an outdated parser.
 
 ## Language Bindings
 

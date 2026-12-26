@@ -35,3 +35,14 @@ test("does not accept unterminated strings or collections", () => {
   assert.equal(parser.parse('"unterminated').rootNode.hasError, true);
   assert.equal(parser.parse("[1 2").rootNode.hasError, true);
 });
+
+test("does not accept a line break as a character", () => {
+  const parser = new Parser();
+  parser.setLanguage(language);
+  for (const lineBreak of ["\n", "\r\n", "\r"]) {
+    assert.equal(parser.parse(`\\${lineBreak}a`).rootNode.hasError, true);
+  }
+  const tree = parser.parse("\\a\r\nb");
+  assert.equal(tree.rootNode.toString(), "(source_file (character) (symbol))");
+  assert.equal(tree.rootNode.namedChild(0).text, "\\a");
+});
